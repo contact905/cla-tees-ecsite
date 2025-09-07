@@ -462,27 +462,13 @@ const products: Product[] = [
     variants: generateVariants(),
     availableSpecifications: getAvailableSpecifications(getProductType('tshirt'))
   },
-  { 
-    id: 'baseball-classic', 
-    name: 'ベースボールシャツ（クラシック）', 
-    price: 1980, 
-    basePrice: 1980,
-    image: '/クラT画像/1.png', 
-    description: 'レトロなデザインのベースボールシャツ', 
-    category: 'baseball',
-    productCategory: getProductCategory('baseball'),
-    productType: getProductType('baseball'),
-    colors,
-    sizes,
-    variants: generateVariants(),
-    availableSpecifications: getAvailableSpecifications(getProductType('baseball'))
-  },
+
   { 
     id: 'baseball-1', 
     name: 'ベースボールユニフォーム（タイプ1）', 
     price: 1680, 
     basePrice: 1680,
-    image: '/クラT画像/野球.png', 
+    image: '/クラT画像/野球1.png', 
     description: 'スタンダードなベースボールユニフォーム', 
     category: 'baseball',
     productCategory: getProductCategory('baseball'),
@@ -553,6 +539,21 @@ const products: Product[] = [
     availableSpecifications: getAvailableSpecifications(getProductType('baseball'))
   },
   { 
+    id: 'baseball-6', 
+    name: 'ベースボールユニフォーム（タイプ6）', 
+    price: 1680, 
+    basePrice: 1680,
+    image: '/クラT画像/野球6.png', 
+    description: 'クラシックなベースボールユニフォーム', 
+    category: 'baseball',
+    productCategory: getProductCategory('baseball'),
+    productType: getProductType('baseball'),
+    colors,
+    sizes,
+    variants: generateVariants(),
+    availableSpecifications: getAvailableSpecifications(getProductType('baseball'))
+  },
+  { 
     id: 'baseball-7', 
     name: 'ベースボールユニフォーム（タイプ7）', 
     price: 1680, 
@@ -583,8 +584,53 @@ const products: Product[] = [
     availableSpecifications: getAvailableSpecifications(getProductType('baseball'))
   },
   { 
+    id: 'baseball-9', 
+    name: 'ベースボールユニフォーム（タイプ9）', 
+    price: 1680, 
+    basePrice: 1680,
+    image: '/クラT画像/野球9.png', 
+    description: 'アグレッシブなベースボールユニフォーム', 
+    category: 'baseball',
+    productCategory: getProductCategory('baseball'),
+    productType: getProductType('baseball'),
+    colors,
+    sizes,
+    variants: generateVariants(),
+    availableSpecifications: getAvailableSpecifications(getProductType('baseball'))
+  },
+  { 
+    id: 'baseball-10', 
+    name: 'ベースボールユニフォーム（タイプ10）', 
+    price: 1680, 
+    basePrice: 1680,
+    image: '/クラT画像/野球10.png', 
+    description: 'プロフェッショナルなベースボールユニフォーム', 
+    category: 'baseball',
+    productCategory: getProductCategory('baseball'),
+    productType: getProductType('baseball'),
+    colors,
+    sizes,
+    variants: generateVariants(),
+    availableSpecifications: getAvailableSpecifications(getProductType('baseball'))
+  },
+  { 
+    id: 'baseball-11', 
+    name: 'ベースボールユニフォーム（タイプ11）', 
+    price: 1680, 
+    basePrice: 1680,
+    image: '/クラT画像/野球11.png', 
+    description: 'エレガントなベースボールユニフォーム', 
+    category: 'baseball',
+    productCategory: getProductCategory('baseball'),
+    productType: getProductType('baseball'),
+    colors,
+    sizes,
+    variants: generateVariants(),
+    availableSpecifications: getAvailableSpecifications(getProductType('baseball'))
+  },
+  { 
     id: 'basket-1', 
-    name: 'バスケットボールユニフォーム（タイプ1）', 
+    name: 'バスケT1', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ1.png', 
@@ -599,7 +645,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-4', 
-    name: 'バスケットボールユニフォーム（タイプ4）', 
+    name: 'バスケT4', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ4.png', 
@@ -614,7 +660,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-5', 
-    name: 'バスケットボールユニフォーム（タイプ5）', 
+    name: 'バスケT5', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ5.png', 
@@ -629,7 +675,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-6', 
-    name: 'バスケットボールユニフォーム（タイプ6）', 
+    name: 'バスケT6', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ6.png', 
@@ -644,7 +690,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-7', 
-    name: 'バスケットボールユニフォーム（タイプ7）', 
+    name: 'バスケT7', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ7.png', 
@@ -659,7 +705,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-8', 
-    name: 'バスケットボールユニフォーム（タイプ8）', 
+    name: 'バスケT8', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ8.png', 
@@ -674,7 +720,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-2', 
-    name: 'バスケットボールユニフォーム（タイプ2）', 
+    name: 'バスケT2', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ2.png', 
@@ -689,7 +735,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-3', 
-    name: 'バスケットボールユニフォーム（タイプ3）', 
+    name: 'バスケT3', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ3.png', 
@@ -704,7 +750,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-9', 
-    name: 'バスケットボールユニフォーム（タイプ9）', 
+    name: 'バスケT9', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ9.png', 
@@ -719,7 +765,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-10', 
-    name: 'バスケットボールユニフォーム（タイプ10）', 
+    name: 'バスケT10', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ10.png', 
@@ -734,7 +780,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-11', 
-    name: 'バスケットボールユニフォーム（タイプ11）', 
+    name: 'バスケT11', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ11.png', 
@@ -749,7 +795,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-12', 
-    name: 'バスケットボールユニフォーム（タイプ12）', 
+    name: 'バスケT12', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ12.png', 
@@ -764,7 +810,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-13', 
-    name: 'バスケットボールユニフォーム（タイプ13）', 
+    name: 'バスケT13', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ13.png', 
@@ -779,7 +825,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-14', 
-    name: 'バスケットボールユニフォーム（タイプ14）', 
+    name: 'バスケT14', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ14.png', 
@@ -794,7 +840,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-15', 
-    name: 'バスケットボールユニフォーム（タイプ15）', 
+    name: 'バスケT15', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ15.png', 
@@ -809,7 +855,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-16', 
-    name: 'バスケットボールユニフォーム（タイプ16）', 
+    name: 'バスケT16', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ16.png', 
@@ -824,7 +870,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-17', 
-    name: 'バスケットボールユニフォーム（タイプ17）', 
+    name: 'バスケT17', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ17.png', 
@@ -839,7 +885,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-18', 
-    name: 'バスケットボールユニフォーム（タイプ18）', 
+    name: 'バスケT18', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ18.png', 
@@ -854,7 +900,7 @@ const products: Product[] = [
   },
   { 
     id: 'basket-19', 
-    name: 'バスケットボールユニフォーム（タイプ19）', 
+    name: 'バスケT19', 
     price: 1580, 
     basePrice: 1580,
     image: '/クラT画像/バスケ19.png', 
@@ -1152,36 +1198,7 @@ const products: Product[] = [
     variants: generateVariants(),
     availableSpecifications: getAvailableSpecifications(getProductType('soccer'))
   },
-  { 
-    id: 'volleyball-1', 
-    name: 'バレーボールユニフォーム（タイプ1）', 
-    price: 1580, 
-    basePrice: 1580,
-    image: '/クラT画像/バレー.png', 
-    description: 'スタンダードなバレーボールユニフォーム', 
-    category: 'volleyball',
-    productCategory: getProductCategory('volleyball'),
-    productType: getProductType('volleyball'),
-    colors,
-    sizes,
-    variants: generateVariants(),
-    availableSpecifications: getAvailableSpecifications(getProductType('volleyball'))
-  },
-  { 
-    id: 'volleyball-2', 
-    name: 'バレーボールユニフォーム（タイプ2）', 
-    price: 1580, 
-    basePrice: 1580,
-    image: '/クラT画像/バレ-2.png', 
-    description: 'モダンなデザインのバレーボールユニフォーム', 
-    category: 'volleyball',
-    productCategory: getProductCategory('volleyball'),
-    productType: getProductType('volleyball'),
-    colors,
-    sizes,
-    variants: generateVariants(),
-    availableSpecifications: getAvailableSpecifications(getProductType('volleyball'))
-  },
+
   {
     id: 'polo-basic-1',
     name: 'ベーシックポロシャツ（タイプ1）',

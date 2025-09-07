@@ -175,12 +175,12 @@ export default function ProductDetail() {
       {/* 1. 商品画像を大きく表示するセクション */}
       <div className="product-image-section">
         <div className="main-image">
-          <img src={product.image} alt={product.name} />
+          <img src={encodeURI(product.image)} alt={product.name} />
         </div>
         <div className="image-thumbnails">
           {/* 複数画像がある場合のサムネイル表示用 */}
           <div className="thumbnail active">
-            <img src={product.image} alt={product.name} />
+            <img src={encodeURI(product.image)} alt={product.name} />
           </div>
         </div>
       </div>
