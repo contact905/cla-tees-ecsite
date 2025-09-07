@@ -694,25 +694,7 @@ img[src="/クラT画像/1.png"] {
   display: none;
 }
 
-.mobile-product-card:has(img[src="/クラT画像/バスケ1.png"]) {
-  display: none;
-}
 
-.mobile-product-card:has(img[src="/クラT画像/バスケ4.png"]) {
-  display: none;
-}
-
-.mobile-product-card:has(img[src="/クラT画像/バスケ5.png"]) {
-  display: none;
-}
-
-.mobile-product-card:has(img[src="/クラT画像/バスケ6.png"]) {
-  display: none;
-}
-
-.mobile-product-card:has(img[src="/クラT画像/バスケ8.png"]) {
-  display: none;
-}
 
 .mobile-product-card:has(img[src="/クラT画像/野球3.png"]) {
   display: none;
