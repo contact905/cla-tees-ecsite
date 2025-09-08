@@ -723,6 +723,13 @@ img[src="/クラT画像/1.png"] {
   margin: 0 auto;
 }
 
+@media (min-width: 769px) {
+  .mobile-product-selector-multi {
+    max-width: 600px;
+    padding: 24px;
+  }
+}
+
 .mobile-product-selector-multi .selection-section {
   margin-bottom: 24px;
   animation: fadeIn 0.3s ease;
@@ -1251,12 +1258,39 @@ img[src="/クラT画像/1.png"] {
   display: none;
 }
 
+.product-selector-wrapper {
+  display: block;
+}
+
 .mobile-purchase-btn {
   width: 100%;
   margin: 16px 0;
   padding: 16px;
   font-size: 16px;
   font-weight: 600;
+}
+
+.purchase-btn {
+  width: 100%;
+  margin: 16px 0;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  background: #1A237E;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.purchase-btn:hover {
+  background: #0D47A1;
+}
+
+.purchase-btn:disabled {
+  background: #9E9E9E;
+  cursor: not-allowed;
 }
 
 @media (max-width: 768px) {
@@ -1408,7 +1442,7 @@ img[src="/クラT画像/1.png"] {
 /* 1. Product Image Section */
 .product-image-section {
   margin-bottom: 30px;
-  text-align: left;
+  text-align: center;
 }
 
 .main-image {
@@ -1427,7 +1461,7 @@ img[src="/クラT画像/1.png"] {
 
 .image-thumbnails {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 10px;
 }
 

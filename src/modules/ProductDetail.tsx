@@ -3,9 +3,7 @@ import products, { type ProductVariant, type ProductSpecification, calculateTota
 import { useState, useMemo } from 'react'
 import MobileProductSelectorMulti from '../components/MobileProductSelectorMulti'
 
-type QuantityGrid = {
-  [key: string]: number // "color-size" をキーとして数量を保存
-}
+// QuantityGrid型は不要になったため削除
 
 type Review = {
   id: string
@@ -44,7 +42,6 @@ export default function ProductDetail() {
   const navigate = useNavigate()
   const { id } = useParams()
   const product = products.find(p => p.id === id)
-  const [quantities, setQuantities] = useState<QuantityGrid>({})
   const [selectedImageIndex, setSelectedImageIndex] = useState(0)
   const [showReviewForm, setShowReviewForm] = useState(false)
   const [newReview, setNewReview] = useState({ rating: 5, comment: '' })
@@ -67,42 +64,18 @@ export default function ProductDetail() {
     teacherDiscount: false
   })
 
-  const totalQuantity = useMemo(() => {
-    return Object.values(quantities).reduce((sum, qty) => sum + qty, 0)
-  }, [quantities])
-
-  const totalPrice = useMemo(() => {
-    if (!product) return 0
-    // デスクトップビューの場合は従来の固定価格を使用
-    return product.price * totalQuantity
-  }, [product, totalQuantity])
-
-  const handleQuantityChange = (color: string, size: string, value: string) => {
-    const numValue = parseInt(value) || 0
-    const key = `${color}-${size}`
-    setQuantities(prev => ({
-      ...prev,
-      [key]: numValue
-    }))
-  }
-
-  const getQuantity = (color: string, size: string): number => {
-    const key = `${color}-${size}`
-    return quantities[key] || 0
-  }
-
   const getStock = (color: string, size: string): number => {
     const variant = product?.variants.find(v => v.color === color && v.size === size)
     return variant?.stock || 0
   }
 
   const handleOrder = () => {
-    // モバイルビューの場合は複数サイズ選択のデータを使用
-    if (window.innerWidth <= 768 && mobileSelection.totalQuantity > 0) {
-      const mobileQuantities: QuantityGrid = {}
+    // 全デバイスでmobileSelectionのデータを使用
+    if (mobileSelection.totalQuantity > 0) {
+      const quantities: { [key: string]: number } = {}
       Object.entries(mobileSelection.quantities).forEach(([size, qty]) => {
         if (qty > 0 && mobileSelection.color) {
-          mobileQuantities[`${mobileSelection.color}-${size}`] = qty
+          quantities[`${mobileSelection.color}-${size}`] = qty
         }
       })
       
@@ -111,23 +84,11 @@ export default function ProductDetail() {
         productName: product?.name,
         price: product?.price,
         unitPrice: mobileSelection.unitPrice,
-        quantities: mobileQuantities,
+        quantities: quantities,
         specification: mobileSelection.specification,
         teacherDiscount: mobileSelection.teacherDiscount,
         totalQuantity: mobileSelection.totalQuantity,
         totalPrice: mobileSelection.totalPrice
-      }
-      sessionStorage.setItem('orderData', JSON.stringify(orderData))
-      navigate('/order')
-    } else if (window.innerWidth > 768) {
-      // デスクトップビューの場合は従来のグリッド選択データを使用
-      const orderData = {
-        productId: product?.id,
-        productName: product?.name,
-        price: product?.price,
-        quantities,
-        totalQuantity,
-        totalPrice
       }
       sessionStorage.setItem('orderData', JSON.stringify(orderData))
       navigate('/order')
@@ -222,15 +183,15 @@ export default function ProductDetail() {
       </div>
 
       {/* 4. 購入ボタンと数量選択機能 */}
-      {/* モバイルビューではMobileProductSelectorMultiを表示 */}
-      <div className="mobile-selector-wrapper">
+      {/* 全デバイスでMobileProductSelectorMultiを使用 */}
+      <div className="product-selector-wrapper">
         <MobileProductSelectorMulti 
           product={product}
           onSelectionChange={setMobileSelection}
         />
         {mobileSelection.totalQuantity > 0 && (
           <button 
-            className="btn primary mobile-purchase-btn" 
+            className="btn primary purchase-btn" 
             onClick={handleOrder}
             disabled={!mobileSelection.color || mobileSelection.unitPrice === 0}
             style={{
@@ -244,57 +205,6 @@ export default function ProductDetail() {
           </button>
         )}
       </div>
-
-      {/* デスクトップビューでは従来のグリッドを表示 */}
-       <div className="purchase-section desktop-only">
-         <h2>数量選択</h2>
-         <div className="quantity-grid">
-           <div className="grid-header">
-             <div className="grid-cell header-cell">色\サイズ</div>
-             {product.sizes.map(size => (
-               <div key={size} className="grid-cell header-cell">{size}</div>
-             ))}
-           </div>
-           {product.colors.map(color => (
-             <div key={color} className="grid-row">
-               <div className="grid-cell color-cell">{color}</div>
-               {product.sizes.map(size => {
-                 const stock = getStock(color, size)
-                 const quantity = getQuantity(color, size)
-                 return (
-                   <div key={`${color}-${size}`} className="grid-cell input-cell">
-                     <input
-                       type="number"
-                       min="0"
-                       max={stock}
-                       value={quantity}
-                       onChange={(e) => handleQuantityChange(color, size, e.target.value)}
-                       className="quantity-input"
-                       disabled={stock === 0}
-                       title={stock === 0 ? '在庫なし' : `在庫: ${stock}個`}
-                     />
-                     <div className="stock-info">{stock === 0 ? '×' : stock}</div>
-                   </div>
-                 )
-               })}
-             </div>
-           ))}
-         </div>
-
-         <div className="purchase-summary">
-           <div className="summary-info">
-             <div>選択中: {product.name} × {totalQuantity}枚</div>
-             <div className="total-price">合計: ¥{totalPrice.toLocaleString()}</div>
-           </div>
-           <button 
-             className="btn primary purchase-btn" 
-             onClick={handleOrder}
-             disabled={totalQuantity === 0}
-           >
-             購入手続きへ
-           </button>
-         </div>
-       </div>
 
 
      </div>
