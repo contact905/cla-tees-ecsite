@@ -17,8 +17,8 @@ function CategoryTabs() {
   const location = useLocation()
   const current = new URLSearchParams(location.search).get('cat') || 'all'
   
-  // 決済関連ページではタブを非表示
-  const hideTabsOnPages = ['/payment', '/payment-dedicated', '/payment/confirm', '/order', '/complete']
+  // 決済関連ページと個別商品ページではタブを非表示
+  const hideTabsOnPages = ['/payment', '/payment-dedicated', '/payment/confirm', '/order', '/complete', '/items']
   const shouldHideTabs = hideTabsOnPages.some(page => location.pathname.startsWith(page))
   
   if (shouldHideTabs) {
@@ -58,6 +58,17 @@ export default function App() {
   
   return (
     <div className="app-container">
+      {/* 常に表示されるロゴ */}
+      <div className="logo-container">
+        <img 
+          src="/images/ロゴ画像.png" 
+          alt="ロゴ" 
+          className="app-logo"
+          onClick={handleHeaderClick}
+          style={{cursor: 'pointer'}}
+        />
+      </div>
+      
       <header className="app-header">
         <div className="header-content" onClick={handleHeaderClick} style={{cursor: 'pointer'}}>
           <h1 className="app-title">決済専用ページ</h1>

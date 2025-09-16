@@ -21,7 +21,7 @@ export default function Home() {
           {list.map((p: Product) => (
             <div key={p.id} className="mobile-product-card">
               <div className="mobile-product-image">
-                <img src={encodeURI(p.image)} alt={p.name} loading="lazy" />
+                <img src={p.image} alt={p.name} loading="lazy" />
               </div>
               <div className="mobile-product-info">
                 <div className="product-name">{p.name}</div>
